@@ -24,7 +24,12 @@ class App:
     COR_FUNDO = (14, 17, 24)
 
     def __init__(self, pasta_raiz: Path | None = None) -> None:
-        self.pasta_raiz = pasta_raiz or Path(__file__).resolve().parent.parent
+        if pasta_raiz is not None:
+            self.pasta_raiz = pasta_raiz
+        elif getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+            self.pasta_raiz = Path(getattr(sys, "_MEIPASS"))
+        else:
+            self.pasta_raiz = Path(__file__).resolve().parent.parent
         self.pasta_exemplos = self.pasta_raiz / "exemplos"
 
         # Inicializa o mixer antes do pygame.init() para menor latência de áudio

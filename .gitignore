@@ -12,3 +12,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Build do executável (PyInstaller)
+build/
+dist/*
+!dist/PianoVirtual.exe
+*.spec
